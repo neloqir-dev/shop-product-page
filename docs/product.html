@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>うつわ|ひなた窯(制作見本)</title>
+  <meta name="description" content="架空の窯元「ひなた窯」の商品ページの見本です。色とサイズを選ぶと、器の絵・価格・在庫が変わります。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231e3d6f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23efeae0'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p class="sample-band">制作見本です。店・商品・価格は架空で、実際の注文や支払いはできません。</p>
+  <p class="news-band" id="announce"></p>
+  <header class="site-head">
+    <div class="wrap head-in">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span><span class="logo-name">ひなた窯</span><span class="logo-sub">毎日つかう、土のうつわ</span></a>
+      <nav class="nav" aria-label="ページの案内">
+        <a href="index.html#items">うつわ</a>
+        <a href="index.html#glazes">釉薬のこと</a>
+        <a href="index.html#care">使い始めに</a>
+        <a href="index.html#guide">ご案内</a>
+      </nav>
+      <button type="button" class="cart-open" id="cart-open" aria-haspopup="dialog">カート<span class="cart-count" id="cart-count">0</span><span class="sr-only">点</span></button>
+    </div>
+  </header>
+
+  <main class="wrap product-page">
+    <nav class="crumbs" aria-label="現在の場所"><a href="index.html">トップ</a><span aria-hidden="true">/</span><a href="index.html#items">うつわ</a><span aria-hidden="true">/</span><span id="crumb-name"></span></nav>
+
+    <p class="missing" id="missing" hidden>この器は見つかりませんでした。<a href="index.html#items">うつわの一覧</a>からお選びください。</p>
+
+    <div class="product" id="product" hidden>
+      <div class="gallery">
+        <div class="stage" id="stage"></div>
+        <ul class="thumbs" id="thumbs" aria-label="絵の切りかえ"></ul>
+        <p class="gallery-note">絵は、形・寸法・釉薬の色から描いた見本です。色やサイズを選ぶと、同じ縮尺のまま変わります。</p>
+      </div>
+
+      <div class="buy">
+        <p class="badges" id="badges"></p>
+        <h1 id="name"></h1>
+        <p class="lead" id="lead"></p>
+        <p class="price-row"><span class="price" id="price"></span><span class="tax">税込</span><span class="stock" id="stock"></span></p>
+
+        <fieldset class="choice">
+          <legend>色(釉薬)<span class="chosen" id="glaze-chosen"></span></legend>
+          <div class="swatches" id="glaze-options"></div>
+          <p class="choice-note" id="glaze-note"></p>
+        </fieldset>
+
+        <fieldset class="choice">
+          <legend>サイズ<span class="chosen" id="size-chosen"></span></legend>
+          <div class="sizes" id="size-options"></div>
+        </fieldset>
+
+        <div class="qty-row">
+          <span class="qty-label" id="qty-label">数量</span>
+          <div class="qty" role="group" aria-labelledby="qty-label">
+            <button type="button" id="qty-minus" aria-label="1つ減らす">−</button>
+            <output id="qty" aria-live="polite">1</output>
+            <button type="button" id="qty-plus" aria-label="1つ増やす">＋</button>
+          </div>
+          <span class="qty-note" id="qty-note"></span>
+        </div>
+
+        <button type="button" class="btn btn-main btn-wide btn-cart" id="add">カートに入れる</button>
+        <p class="add-message" id="add-message" role="status" aria-live="polite"></p>
+        <p class="soldout-note" id="soldout-note" hidden>この色とサイズは売り切れです。次の窯出しの日は、ページのいちばん上でお知らせしています。ほかの色・サイズには在庫があります。</p>
+
+        <ul class="assure">
+          <li id="assure-free"></li>
+          <li id="assure-ship"></li>
+          <li>割れ・欠けがあったときは、到着から7日以内なら交換します。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="detail" id="detail" hidden>
+      <section aria-labelledby="story-title">
+        <h2 id="story-title">この器のこと</h2>
+        <div id="story"></div>
+      </section>
+
+      <section aria-labelledby="spec-title">
+        <h2 id="spec-title">大きさと仕様</h2>
+        <div class="spec">
+          <div class="spec-figure" id="spec-figure"></div>
+          <table class="spec-table"><tbody id="spec-rows"></tbody></table>
+        </div>
+        <p class="fine">手で挽いているため、大きさと重さには1割ほどの幅があります。</p>
+      </section>
+
+      <section aria-labelledby="use-title">
+        <h2 id="use-title">使えるもの、使えないもの</h2>
+        <ul class="uses" id="uses"></ul>
+      </section>
+
+      <section aria-labelledby="hand-title">
+        <h2 id="hand-title">手仕事の器について</h2>
+        <ul class="notes">
+          <li><strong>鉄粉</strong>土に含まれる鉄が、焼くと黒や茶の小さな点になって出ます。</li>
+          <li><strong>貫入(かんにゅう)</strong>釉薬の表面に、細かいひびのような模様が入ることがあります。割れではなく、使ううちに少しずつ育ちます。</li>
+          <li><strong>色の出方</strong>窯の中の置き場所で、同じ釉薬でも濃さが変わります。届く器は、絵の色と少し違うことがあります。</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="related" id="related-block" aria-labelledby="related-title" hidden>
+      <h2 id="related-title">ほかのうつわ</h2>
+      <ul class="grid grid-small" id="related"></ul>
+    </section>
+  </main>
+
+  <div class="buybar" id="buybar" hidden>
+    <p class="buybar-info"><span id="buybar-name"></span><strong id="buybar-price"></strong></p>
+    <button type="button" class="btn btn-main" id="buybar-add">カートに入れる</button>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap foot-in">
+      <div>
+        <p class="foot-name">ひなた窯</p>
+        <p>この店は、ネットショップ制作の見本として作った架空の店です。商品・価格・在庫・窯の紹介は、すべて作りものです。</p>
+        <p>器の絵は、形・寸法・釉薬の色から画面の中で描いています。実際の制作では、お店の写真に差しかえます。</p>
+      </div>
+      <div>
+        <p class="foot-head">写真について</p>
+        <p>窯と作業の写真は、Pexels の無料素材です(撮影: Yan Krukau、Vitaly Gariev)。この店を撮ったものではありません。</p>
+        <p><a href="law.html">特定商取引法に基づく表記(見本)</a></p>
+        <p><a href="https://github.com/neloqir-dev/shop-product-page">この見本の説明とコード</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <p class="toast-title" id="toast-title"></p>
+    <p class="toast-text" id="toast-text"></p>
+    <div class="toast-actions">
+      <button type="button" class="btn btn-main" id="toast-cart">カートを見る</button>
+      <button type="button" class="btn btn-line" id="toast-close">買い物を続ける</button>
+    </div>
+  </div>
+
+  <dialog class="cart" id="cart" aria-labelledby="cart-title">
+    <div class="cart-head">
+      <h2 id="cart-title">カート</h2>
+      <button type="button" class="cart-close" id="cart-close">閉じる</button>
+    </div>
+    <p class="cart-empty" id="cart-empty">カートは空です。気になる器を入れてみてください。</p>
+    <ul class="cart-lines" id="cart-lines"></ul>
+    <div class="cart-sum" id="cart-sum">
+      <label class="cart-region">お届け先の地域
+        <select id="cart-region"></select>
+      </label>
+      <dl class="cart-totals">
+        <div><dt>商品の合計</dt><dd id="sum-subtotal"></dd></div>
+        <div><dt>送料</dt><dd id="sum-shipping"></dd></div>
+        <div class="cart-total"><dt>お支払いの合計(税込)</dt><dd id="sum-total"></dd></div>
+      </dl>
+      <p class="cart-note" id="sum-note"></p>
+      <button type="button" class="btn btn-main btn-wide" id="checkout">ご注文の手続きへ</button>
+      <p class="cart-stop" id="checkout-note" hidden>見本のため、ここから先(お届け先の入力とお支払い)はありません。実際の店では、ネットショップの決済の画面につなぎます。</p>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="logic.js"></script>
+  <script src="draw.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

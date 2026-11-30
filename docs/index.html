@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ひなた窯|毎日つかう、土のうつわ(制作見本)</title>
+  <meta name="description" content="架空の窯元「ひなた窯」のネットショップの見本です。色とサイズを選ぶと、器の絵・価格・在庫が変わります。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231e3d6f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23efeae0'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p class="sample-band">制作見本です。店・商品・価格は架空で、実際の注文や支払いはできません。</p>
+  <p class="news-band" id="announce"></p>
+  <header class="site-head">
+    <div class="wrap head-in">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span><span class="logo-name">ひなた窯</span><span class="logo-sub">毎日つかう、土のうつわ</span></a>
+      <nav class="nav" aria-label="ページの案内">
+        <a href="index.html#items">うつわ</a>
+        <a href="index.html#glazes">釉薬のこと</a>
+        <a href="index.html#care">使い始めに</a>
+        <a href="index.html#guide">ご案内</a>
+      </nav>
+      <button type="button" class="cart-open" id="cart-open" aria-haspopup="dialog">カート<span class="cart-count" id="cart-count">0</span><span class="sr-only">点</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-photo">
+        <img src="images/photo-stack.jpg" alt="重ねて置かれた、焼く前の白い皿と鉢" width="1600" height="1067">
+        <p class="photo-note">写真はイメージです</p>
+      </div>
+      <div class="hero-text">
+        <h1>毎日つかう、<br>土のうつわ</h1>
+        <p>ろくろで一つずつ挽いて、4つの釉薬で焼いています。ごはんの碗、主菜の皿、朝のマグ。棚のいちばん手前に置いてもらえる器を作っています。</p>
+        <a class="btn btn-main" href="#items">うつわを見る</a>
+        <p class="hero-fact" id="hero-fact"></p>
+      </div>
+    </section>
+
+    <section class="block wrap" id="items" aria-labelledby="items-title">
+      <div class="block-head">
+        <h2 id="items-title">うつわ</h2>
+        <p>色とサイズは、それぞれのページで選べます。</p>
+      </div>
+      <ul class="grid" id="grid"></ul>
+    </section>
+
+    <section class="block glaze-block" id="glazes" aria-labelledby="glazes-title">
+      <div class="wrap">
+        <div class="block-head">
+          <h2 id="glazes-title">釉薬のこと</h2>
+          <p>釉薬(ゆうやく)は、器の表面をおおうガラスの膜です。色と手ざわりが、ここで決まります。</p>
+        </div>
+        <ul class="glazes" id="glaze-list"></ul>
+      </div>
+    </section>
+
+    <section class="block wrap care-block" id="care" aria-labelledby="care-title">
+      <div class="care-text">
+        <h2 id="care-title">使い始めに</h2>
+        <p>陶器は、目に見えない小さなすき間から水や油を吸います。はじめに少し手をかけると、しみやにおいが付きにくくなります。</p>
+        <ol class="steps">
+          <li><strong>米のとぎ汁で煮る</strong><span>鍋に器ととぎ汁を入れ、弱火で15分ほど煮て、そのまま冷まします。</span></li>
+          <li><strong>使う前に水にくぐらせる</strong><span>盛りつけの前に水を含ませると、料理の色や油がしみこみにくくなります。</span></li>
+          <li><strong>洗ったら、よく乾かす</strong><span>高台(底の輪)は乾きにくい所です。伏せずに、半日ほど置いてからしまいます。</span></li>
+        </ol>
+      </div>
+      <figure class="care-photo">
+        <img src="images/photo-drying.jpg" alt="台の上に並べて乾かしている、焼く前の皿" width="1400" height="788" loading="lazy">
+        <figcaption>写真はイメージです</figcaption>
+      </figure>
+    </section>
+
+    <section class="block about-block" aria-labelledby="about-title">
+      <div class="wrap about-in">
+        <figure class="about-photo">
+          <img src="images/photo-wheel.jpg" alt="ろくろの上で、土の鉢を挽いている手" width="1400" height="933" loading="lazy">
+          <figcaption>写真はイメージです</figcaption>
+        </figure>
+        <div>
+          <h2 id="about-title">窯のこと</h2>
+          <p>ひなた窯は、夫婦ふたりの小さな窯です(架空の設定です)。月に一度、窯を焚いて、焼き上がった分だけをこの店に並べます。</p>
+          <p>数は多く作れません。売り切れた器は、次の窯出しまでお待ちいただくことになります。窯出しの日は、ページのいちばん上でお知らせします。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block wrap" id="guide" aria-labelledby="guide-title">
+      <div class="block-head">
+        <h2 id="guide-title">ご案内</h2>
+      </div>
+      <div class="guide">
+        <div>
+          <h3>送料</h3>
+          <table class="fee">
+            <tbody id="fee-rows"></tbody>
+          </table>
+          <p id="fee-free"></p>
+        </div>
+        <div>
+          <h3>発送</h3>
+          <p id="ship-days"></p>
+          <p>割れないよう、一つずつ紙で包み、箱のすき間を埋めてお送りします。包む紙には、古い新聞紙も使います。</p>
+        </div>
+        <div>
+          <h3>お支払い</h3>
+          <p>この見本には、お支払いの画面がありません。実際の店では、クレジットカードやコンビニ払いなど、ネットショップの決済の仕組みにつなぎます。</p>
+        </div>
+        <div>
+          <h3>返品・交換</h3>
+          <p>届いた器が割れていた・欠けていたときは、到着から7日以内にご連絡ください。同じ器と交換します。色や形の小さな違いは、手仕事のためご容赦ください。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-in">
+      <div>
+        <p class="foot-name">ひなた窯</p>
+        <p>この店は、ネットショップ制作の見本として作った架空の店です。商品・価格・在庫・窯の紹介は、すべて作りものです。</p>
+        <p>器の絵は、形・寸法・釉薬の色から画面の中で描いています。実際の制作では、お店の写真に差しかえます。</p>
+      </div>
+      <div>
+        <p class="foot-head">写真について</p>
+        <p>窯と作業の写真は、Pexels の無料素材です(撮影: Yan Krukau、Vitaly Gariev)。この店を撮ったものではありません。</p>
+        <p><a href="law.html">特定商取引法に基づく表記(見本)</a></p>
+        <p><a href="https://github.com/neloqir-dev/shop-product-page">この見本の説明とコード</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <p class="toast-title" id="toast-title"></p>
+    <p class="toast-text" id="toast-text"></p>
+    <div class="toast-actions">
+      <button type="button" class="btn btn-main" id="toast-cart">カートを見る</button>
+      <button type="button" class="btn btn-line" id="toast-close">買い物を続ける</button>
+    </div>
+  </div>
+
+  <dialog class="cart" id="cart" aria-labelledby="cart-title">
+    <div class="cart-head">
+      <h2 id="cart-title">カート</h2>
+      <button type="button" class="cart-close" id="cart-close">閉じる</button>
+    </div>
+    <p class="cart-empty" id="cart-empty">カートは空です。気になる器を入れてみてください。</p>
+    <ul class="cart-lines" id="cart-lines"></ul>
+    <div class="cart-sum" id="cart-sum">
+      <label class="cart-region">お届け先の地域
+        <select id="cart-region"></select>
+      </label>
+      <dl class="cart-totals">
+        <div><dt>商品の合計</dt><dd id="sum-subtotal"></dd></div>
+        <div><dt>送料</dt><dd id="sum-shipping"></dd></div>
+        <div class="cart-total"><dt>お支払いの合計(税込)</dt><dd id="sum-total"></dd></div>
+      </dl>
+      <p class="cart-note" id="sum-note"></p>
+      <button type="button" class="btn btn-main btn-wide" id="checkout">ご注文の手続きへ</button>
+      <p class="cart-stop" id="checkout-note" hidden>見本のため、ここから先(お届け先の入力とお支払い)はありません。実際の店では、ネットショップの決済の画面につなぎます。</p>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="logic.js"></script>
+  <script src="draw.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

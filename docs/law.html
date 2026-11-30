@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>特定商取引法に基づく表記(見本)|ひなた窯</title>
+  <meta name="description" content="特定商取引法に基づく表記の見本です。事業者・住所・電話番号は架空です。">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231e3d6f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23efeae0'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p class="sample-band">制作見本です。店・商品・価格は架空で、実際の注文や支払いはできません。</p>
+  <p class="news-band" id="announce"></p>
+  <header class="site-head">
+    <div class="wrap head-in">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span><span class="logo-name">ひなた窯</span><span class="logo-sub">毎日つかう、土のうつわ</span></a>
+      <nav class="nav" aria-label="ページの案内">
+        <a href="index.html#items">うつわ</a>
+        <a href="index.html#glazes">釉薬のこと</a>
+        <a href="index.html#care">使い始めに</a>
+        <a href="index.html#guide">ご案内</a>
+      </nav>
+      <button type="button" class="cart-open" id="cart-open" aria-haspopup="dialog">カート<span class="cart-count" id="cart-count">0</span><span class="sr-only">点</span></button>
+    </div>
+  </header>
+
+  <main class="wrap law">
+    <nav class="crumbs" aria-label="現在の場所"><a href="index.html">トップ</a><span aria-hidden="true">/</span><span>特定商取引法に基づく表記</span></nav>
+    <h1>特定商取引法に基づく表記(見本)</h1>
+    <p class="law-note">ネットショップに必要なページの見本です。下の内容は、すべて架空です。実際の店では、事業者の情報に書きかえます。</p>
+    <dl class="law-list">
+      <div><dt>販売業者</dt><dd>ひなた窯(架空の店です)</dd></div>
+      <div><dt>運営責任者</dt><dd>見本 太郎(架空の人物です)</dd></div>
+      <div><dt>所在地</dt><dd>〒000-0000 見本県見本市見本町1-2-3(架空の住所です)</dd></div>
+      <div><dt>電話番号</dt><dd>000-0000-0000(架空の番号です)</dd></div>
+      <div><dt>メールアドレス</dt><dd>shop@example.com</dd></div>
+      <div><dt>販売価格</dt><dd>各商品のページに、税込の価格を表示しています。</dd></div>
+      <div><dt>価格のほかに必要な費用</dt><dd>送料(本州・四国 880円、九州 1,100円、北海道・沖縄 1,650円。11,000円以上のお買い上げで無料)</dd></div>
+      <div><dt>お支払い方法</dt><dd>この見本には、お支払いの画面がありません。</dd></div>
+      <div><dt>商品の引き渡し時期</dt><dd>ご注文から3営業日以内に発送します。</dd></div>
+      <div><dt>返品・交換</dt><dd>割れ・欠けがあった場合は、到着から7日以内のご連絡で、同じ商品と交換します。お客様のご都合による返品は、お受けしていません。</dd></div>
+    </dl>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-in">
+      <div>
+        <p class="foot-name">ひなた窯</p>
+        <p>この店は、ネットショップ制作の見本として作った架空の店です。商品・価格・在庫・窯の紹介は、すべて作りものです。</p>
+        <p>器の絵は、形・寸法・釉薬の色から画面の中で描いています。実際の制作では、お店の写真に差しかえます。</p>
+      </div>
+      <div>
+        <p class="foot-head">写真について</p>
+        <p>窯と作業の写真は、Pexels の無料素材です(撮影: Yan Krukau、Vitaly Gariev)。この店を撮ったものではありません。</p>
+        <p><a href="law.html">特定商取引法に基づく表記(見本)</a></p>
+        <p><a href="https://github.com/neloqir-dev/shop-product-page">この見本の説明とコード</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <p class="toast-title" id="toast-title"></p>
+    <p class="toast-text" id="toast-text"></p>
+    <div class="toast-actions">
+      <button type="button" class="btn btn-main" id="toast-cart">カートを見る</button>
+      <button type="button" class="btn btn-line" id="toast-close">買い物を続ける</button>
+    </div>
+  </div>
+
+  <dialog class="cart" id="cart" aria-labelledby="cart-title">
+    <div class="cart-head">
+      <h2 id="cart-title">カート</h2>
+      <button type="button" class="cart-close" id="cart-close">閉じる</button>
+    </div>
+    <p class="cart-empty" id="cart-empty">カートは空です。気になる器を入れてみてください。</p>
+    <ul class="cart-lines" id="cart-lines"></ul>
+    <div class="cart-sum" id="cart-sum">
+      <label class="cart-region">お届け先の地域
+        <select id="cart-region"></select>
+      </label>
+      <dl class="cart-totals">
+        <div><dt>商品の合計</dt><dd id="sum-subtotal"></dd></div>
+        <div><dt>送料</dt><dd id="sum-shipping"></dd></div>
+        <div class="cart-total"><dt>お支払いの合計(税込)</dt><dd id="sum-total"></dd></div>
+      </dl>
+      <p class="cart-note" id="sum-note"></p>
+      <button type="button" class="btn btn-main btn-wide" id="checkout">ご注文の手続きへ</button>
+      <p class="cart-stop" id="checkout-note" hidden>見本のため、ここから先(お届け先の入力とお支払い)はありません。実際の店では、ネットショップの決済の画面につなぎます。</p>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="logic.js"></script>
+  <script src="draw.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
