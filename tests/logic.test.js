@@ -115,3 +115,29 @@ test("寸法と仕様の書き方", () => {
   assert.deepEqual(L.specRows(SHOP, L.findSize(bowl, "s")).map((r) => r[0]), ["大きさ", "重さ", "容量", "素材", "作った所"]);
   assert.deepEqual(L.specRows(SHOP, L.findSize(plate, "21")).map((r) => r[0]), ["大きさ", "重さ", "素材", "作った所"]);
 });
+
+test("保存してあったカート: 同じ種類の行はまとめ、在庫を超えない。番号の合わない行も消せる", () => {
+  const line = (sku, quantity) => ({ sku, productId: "rim-plate", glazeId: "shiro", sizeId: "21", quantity }); // 在庫2
+  const twice = [line("rim-plate/shiro-21", 2), line("rim-plate/shiro-21", 2)];
+  assert.equal(L.cartTotals(SHOP, twice, "honshu").count, 2);
+  assert.deepEqual(L.tidyCart(SHOP, twice).map((l) => [l.sku, l.quantity]), [["rim-plate/shiro-21", 2]]);
+  assert.equal(L.quantityInCart(L.tidyCart(SHOP, [line("rim-plate/shiro-21", 99)]), "rim-plate/shiro-21"), 2);
+  const fixed = L.tidyCart(SHOP, [line("ちがう番号", 1)]);
+  assert.deepEqual(fixed.map((l) => l.sku), ["rim-plate/shiro-21"]);
+  assert.deepEqual(L.setQuantity(SHOP, fixed, fixed[0].sku, 0), []);
+});
+
+test("売り切れの案内: ほかに在庫があるときだけ、そう書く", () => {
+  assert.match(L.soldOutNote(plate), /ほかの色・サイズには在庫があります/);
+  const none = Object.assign({}, plate, { stock: {} });
+  assert.doesNotMatch(L.soldOutNote(none), /在庫があります/);
+  assert.match(L.soldOutNote(none), /ほかの色・サイズも、いまは売り切れです/);
+});
+
+test("お知らせの日付と曜日が、2026年のこよみと合う", () => {
+  const days = [...SHOP.announce.matchAll(/(\d+)\/(\d+)\((.)\)/g)];
+  assert.equal(days.length, 2);
+  days.forEach(([text, month, day, name]) => {
+    assert.equal(name, "日月火水木金土"[new Date(Date.UTC(2026, month - 1, day)).getUTCDay()], text);
+  });
+});

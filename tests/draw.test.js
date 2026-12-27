@@ -43,3 +43,18 @@ test("大きさの図に、寸法の文字が入る。読み上げ用の名前�
   assert.match(svg, /aria-label="A&quot;&lt;b&gt;"/);
   assert.match(D.topView({ shape: "plate", size: p.sizes[0], glaze: SHOP.glazes.shiro, label: "" }), /aria-hidden="true"/);
 });
+
+test("大きさの図の文字と線が、どの商品・サイズでも絵の枠(0〜400)に収まる", () => {
+  // 字の幅は多めに見る: 全角は字の大きさ、半角はその3分の2
+  const width = (text, size) => [...text].reduce((sum, c) => sum + (c.charCodeAt(0) < 128 ? size * 2 / 3 : size), 0);
+  SHOP.products.forEach((p) => p.sizes.forEach((size) => {
+    const svg = D.dimsView({ shape: p.shape, size, glaze: SHOP.glazes[p.glazes[0]], refD: Math.max(...p.sizes.map((s) => s.d)) });
+    const where = p.id + " " + size.id;
+    for (const [, x, attrs, text] of svg.matchAll(/<text x="([^"]+)"([^>]*)>([^<]*)</g)) {
+      const w = width(text, Number(attrs.match(/font-size="(\d+)"/)[1]));
+      const left = /middle/.test(attrs) ? x - w / 2 : Number(x);
+      assert.ok(left >= 0 && left + w <= 400, where + " " + text + " " + left + "〜" + (left + w));
+    }
+    for (const [, x1, x2] of svg.matchAll(/<line x1="([^"]+)" y1="[^"]+" x2="([^"]+)"/g)) assert.ok(x1 >= 0 && x2 <= 400, where);
+  }));
+});

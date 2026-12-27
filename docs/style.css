@@ -23,6 +23,9 @@
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.8; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+/* 文の最後の行に、1〜2字だけが落ちないようにする。語の途中でも折り返さない(対応するブラウザだけ) */
+p, li, dd, .steps span, .use-note, .size-use { text-wrap: pretty; word-break: auto-phrase; }
+h1, h2, h3 { text-wrap: balance; }
 ul, ol { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--gosu); text-underline-offset: 0.2em; }
@@ -41,12 +44,12 @@ button:disabled { cursor: not-allowed; }
 
 .site-head { background: var(--ground); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
 .head-in { display: flex; align-items: center; gap: 12px 28px; min-height: 68px; }
-.logo { display: inline-flex; align-items: baseline; gap: 10px; color: var(--ink); text-decoration: none; margin-right: auto; }
+.logo { display: inline-flex; align-items: baseline; gap: 10px; padding: 9px 0; color: var(--ink); text-decoration: none; margin-right: auto; }
 .logo-mark { align-self: center; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 40% 36%, #efeae0 0 42%, var(--gosu) 44% 100%); flex: none; }
 .logo-name { font-family: var(--head); font-weight: 600; font-size: 26px; line-height: 1.2; letter-spacing: 0.04em; }
 .logo-sub { font-size: 13px; color: var(--sub); }
 .nav { display: flex; gap: 4px 22px; flex-wrap: wrap; }
-.nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
+.nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
 .nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .cart-open {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
@@ -144,17 +147,18 @@ figure figcaption { font-size: 12px; color: var(--sub); margin-top: 4px; }
 
 /* ---------- 商品ページ ---------- */
 
-.product-page { padding-top: 18px; padding-bottom: 72px; }
-.crumbs { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 13px; color: var(--sub); margin-bottom: 18px; }
-.crumbs a { color: var(--sub); }
+.product-page { padding-top: 8px; padding-bottom: 72px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; font-size: 13px; color: var(--sub); margin-bottom: 8px; }
+.crumbs a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--sub); }
 .missing { padding: 40px 0; }
+.missing a { display: flex; align-items: center; width: fit-content; min-height: 44px; }
 
 .product { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: start; }
 .stage { background: var(--board); aspect-ratio: 1 / 1; }
 .thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
 .thumb { display: block; width: 100%; padding: 0 0 6px; border: 0; border-bottom: 4px solid transparent; background: none; }
 .thumb .pic { background: var(--board); aspect-ratio: 1 / 1; height: auto; }
-.thumb-label { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--sub); }
+.thumb-label { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--sub); text-wrap: balance; word-break: normal; }
 .thumb[aria-pressed="true"] { border-bottom-color: var(--gosu); }
 .thumb[aria-pressed="true"] .thumb-label { color: var(--ink); font-weight: 700; }
 .thumb:hover .pic { background: #d8dbd0; }
@@ -286,7 +290,7 @@ figure figcaption { font-size: 12px; color: var(--sub); margin-top: 4px; }
 .qty-small { grid-template-columns: 44px 40px 44px; }
 .qty-small button { height: 44px; font-size: 20px; }
 .qty-small output { font-size: 16px; }
-.cart-remove { min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--sub); font-size: 14px; text-decoration: underline; }
+.cart-remove { min-width: 44px; min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--sub); font-size: 14px; text-decoration: underline; }
 .cart-remove:hover { color: var(--shu); }
 .cart-amount { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cart-sum { padding-top: 16px; }
@@ -302,7 +306,7 @@ figure figcaption { font-size: 12px; color: var(--sub); margin-top: 4px; }
 
 /* ---------- 特商法 ---------- */
 
-.law { padding-top: 18px; padding-bottom: 72px; max-width: 800px; }
+.law { padding-top: 8px; padding-bottom: 72px; max-width: 800px; }
 .law h1 { font-family: var(--head); font-weight: 600; font-size: 28px; line-height: 1.5; }
 .law-note { margin-top: 10px; padding: 10px 14px; background: var(--paper); border-left: 6px solid var(--gosu); font-size: 15px; }
 .law-list { margin-top: 24px; border-top: 2px solid var(--ink); }
@@ -317,6 +321,12 @@ figure figcaption { font-size: 12px; color: var(--sub); margin-top: 4px; }
 .foot-name { font-family: var(--head); font-weight: 600; font-size: 22px; color: var(--ink); }
 .foot-head { font-weight: 700; color: var(--ink); }
 .site-foot p + p { margin-top: 6px; }
+.site-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+.site-foot p:has(> a) { margin-top: 0; }
+
+/* ほかのサイトの枠の中で開かれたときの案内(frame.js) */
+#framed-note { padding: 20px; }
+#framed-note a { display: flex; align-items: center; min-height: 44px; }
 
 /* ---------- せまい画面 ---------- */
 

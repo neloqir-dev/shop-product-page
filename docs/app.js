@@ -32,6 +32,32 @@
     return box;
   }
 
+  // ---------- 選んでいる場所(フォーカス) ----------
+  // 色やサイズ、カートの行は、押すたびに作り直す。そのままだと、キーボードで選んでいた場所が
+  // 分からなくなるので、名前を付けておき、作り直したあとに同じ名前のボタンへ戻す。
+  // 同じボタンが無い・押せないときは、fallback の順に探す
+
+  var spots = {};
+
+  function spot(node, name, fallback) {
+    node.spotName = name;
+    node.spotFallback = fallback || [];
+    spots[name] = node;
+    return node;
+  }
+
+  function keepSpot(work) {
+    var active = document.activeElement;
+    var names = active && active.spotName ? [active.spotName].concat(active.spotFallback) : [];
+    work();
+    for (var i = 0; i < names.length; i++) {
+      var node = spots[names[i]];
+      if (!node || !node.isConnected || node.disabled) continue;
+      if (node !== document.activeElement) node.focus({ preventScroll: true });
+      return;
+    }
+  }
+
   // ---------- カート(保存) ----------
 
   var storage = (function () {
@@ -40,7 +66,7 @@
   })();
   var memory = { cart: "[]", region: "" };
 
-  function loadCart() { return L.parseCart(storage ? storage.getItem(CART_KEY) : memory.cart); }
+  function loadCart() { return L.tidyCart(SHOP, L.parseCart(storage ? storage.getItem(CART_KEY) : memory.cart)); }
   function saveCart(cart) {
     var text = JSON.stringify(cart);
     if (storage) storage.setItem(CART_KEY, text); else memory.cart = text;
@@ -54,8 +80,14 @@
   function updateCart(next) {
     cart = next;
     saveCart(cart);
-    renderCart();
-    onCartChange.forEach(function (fn) { fn(); });
+    refresh();
+  }
+
+  function refresh() {
+    keepSpot(function () {
+      renderCart();
+      onCartChange.forEach(function (fn) { fn(); });
+    });
   }
 
   // ---------- カートの小窓 ----------
@@ -84,10 +116,12 @@
       var minus = el("button", "", "−");
       minus.type = "button";
       minus.setAttribute("aria-label", "1つ減らす");
+      spot(minus, "minus/" + line.sku, ["cart-close"]);
       minus.addEventListener("click", function () { updateCart(L.setQuantity(SHOP, cart, line.sku, line.quantity - 1)); });
       var plus = el("button", "", "＋");
       plus.type = "button";
       plus.setAttribute("aria-label", "1つ増やす");
+      spot(plus, "plus/" + line.sku, ["minus/" + line.sku]);
       plus.disabled = line.quantity >= line.max;
       plus.addEventListener("click", function () { updateCart(L.setQuantity(SHOP, cart, line.sku, line.quantity + 1)); });
       qty.appendChild(minus);
@@ -96,6 +130,7 @@
       controls.appendChild(qty);
       var remove = el("button", "cart-remove", "削除");
       remove.type = "button";
+      spot(remove, "remove/" + line.sku, ["cart-close"]);
       remove.setAttribute("aria-label", line.name + " " + line.detail + " を削除");
       remove.addEventListener("click", function () { updateCart(L.setQuantity(SHOP, cart, line.sku, 0)); });
       controls.appendChild(remove);
@@ -145,14 +180,22 @@
       region.appendChild(option);
     });
     region.value = loadRegion();
-    region.addEventListener("change", function () { saveRegion(region.value); renderCart(); onCartChange.forEach(function (fn) { fn(); }); });
-    $("cart-open").addEventListener("click", openCart);
-    $("cart-close").addEventListener("click", closeCart);
+    region.addEventListener("change", function () { saveRegion(region.value); refresh(); });
+    spot($("cart-open"), "cart-open").addEventListener("click", openCart);
+    spot($("cart-close"), "cart-close").addEventListener("click", closeCart);
     $("cart").addEventListener("click", function (event) { if (event.target === $("cart")) closeCart(); }); // 外側を押したら閉じる
     $("toast-cart").addEventListener("click", openCart);
     $("toast-close").addEventListener("click", hideToast);
     $("checkout").addEventListener("click", function () { $("checkout-note").hidden = false; });
     renderCart();
+    // 「戻る」で開いたページは、前の画面のまま出ることがある。ほかのページで変えたカートを読み直す
+    window.addEventListener("pageshow", function (event) {
+      if (!event.persisted) return;
+      cart = loadCart();
+      region.value = loadRegion();
+      hideToast();
+      refresh();
+    });
   }
 
   // ---------- 商品の札(一覧) ----------
@@ -277,7 +320,8 @@
         button.setAttribute("aria-pressed", String(view.id === state.view));
         button.appendChild(picture(view.id, product, state.glazeId, size, ""));
         button.appendChild(el("span", "thumb-label", view.label));
-        button.addEventListener("click", function () { state.view = view.id; render(); });
+        button.addEventListener("click", function () { state.view = view.id; redraw(); });
+        spot(button, "view/" + view.id);
         li.appendChild(button);
         thumbs.appendChild(li);
       });
@@ -308,7 +352,8 @@
         button.appendChild(chip);
         button.appendChild(el("span", "swatch-name", option.name));
         if (option.stock === 0) button.appendChild(el("span", "swatch-out", "売り切れ"));
-        button.addEventListener("click", function () { state.glazeId = option.id; state.quantity = 1; clearMessage(); render(); });
+        button.addEventListener("click", function () { state.glazeId = option.id; state.quantity = 1; clearMessage(); redraw(); });
+        spot(button, "glaze/" + option.id);
         glazeBox.appendChild(button);
       });
 
@@ -324,7 +369,8 @@
         button.appendChild(el("span", "size-label", option.label));
         button.appendChild(el("span", "size-use", option.use));
         button.appendChild(el("span", "size-price", option.stock === 0 ? "売り切れ" : L.yen(option.price)));
-        button.addEventListener("click", function () { state.sizeId = option.id; state.quantity = 1; clearMessage(); render(); });
+        button.addEventListener("click", function () { state.sizeId = option.id; state.quantity = 1; clearMessage(); redraw(); });
+        spot(button, "size/" + option.id);
         sizeBox.appendChild(button);
       });
 
@@ -342,6 +388,7 @@
         button.disabled = soldOut || full;
         button.textContent = soldOut ? "売り切れです" : full ? "これ以上は入れられません" : "カートに入れる";
       });
+      $("soldout-note").textContent = soldOut ? L.soldOutNote(product) : "";
       $("soldout-note").hidden = !soldOut;
       $("buybar-name").textContent = glaze.name + " / " + size.label;
       $("buybar-price").textContent = L.yen(v.price);
@@ -372,6 +419,8 @@
       try { window.history.replaceState(null, "", url); } catch (error) { /* file:// では使えないことがある */ }
     }
 
+    function redraw() { keepSpot(render); }
+
     function clearMessage() { $("add-message").textContent = ""; }
 
     function add() {
@@ -384,13 +433,13 @@
         showToast("カートに入れました", v.name + "(" + v.glazeName + " / " + v.sizeLabel + ")を" + result.added + "点。" + L.shippingNote(SHOP, totals));
       }
       $("add-message").textContent = result.message;
-      render();
+      redraw();
     }
 
-    $("qty-minus").addEventListener("click", function () { state.quantity = Math.max(1, state.quantity - 1); render(); });
-    $("qty-plus").addEventListener("click", function () { state.quantity += 1; render(); });
-    $("add").addEventListener("click", add);
-    $("buybar-add").addEventListener("click", add);
+    spot($("qty-minus"), "qty-minus", ["qty-plus"]).addEventListener("click", function () { state.quantity = Math.max(1, state.quantity - 1); redraw(); });
+    spot($("qty-plus"), "qty-plus", ["qty-minus"]).addEventListener("click", function () { state.quantity += 1; redraw(); });
+    spot($("add"), "add", ["cart-open"]).addEventListener("click", add);
+    spot($("buybar-add"), "buybar-add", ["cart-open"]).addEventListener("click", add);
     onCartChange.push(render);
 
     $("product").hidden = false;

@@ -161,14 +161,15 @@
   function dimsView(opt) {
     var d = opt.size.d, h = opt.size.h, shape = opt.shape, g = opt.glaze;
     var id = (opt.id || "d") + "d";
-    var s = 300 / Math.max(CHOPSTICKS, opt.refD || d);
-    var cx = VIEW / 2 - 16;
+    var s = 280 / Math.max(CHOPSTICKS, opt.refD || d);
     var R = d / 2 * s;
+    // 右に高さの線と文字(あわせて約96)が入るよう、大きい器は左へ寄せる
+    var cx = Math.min(VIEW / 2 - 16, VIEW - 8 - 96 - R);
     var base = 250;                 // 置いた面のy
     var top = base - h * s;
     var ink = opt.ink || "#23272b";
     var out = defs(id, g);
-    out += '<line x1="30" y1="' + base + '" x2="370" y2="' + base + '" stroke="' + ink + '" stroke-width="1" opacity="0.35"/>';
+    out += '<line x1="12" y1="' + base + '" x2="388" y2="' + base + '" stroke="' + ink + '" stroke-width="1" opacity="0.35"/>';
     if (shape === "mug") out += handle(cx, top, d / 2, h, s, 1, g.deep);
     out += '<path d="' + silhouette(profile(shape, d, h), cx, top, s, 1) + '" fill="url(#body-' + id + ')"/>';
     var pts = profile(shape, d, h);

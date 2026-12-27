@@ -94,6 +94,12 @@
     return sum;
   }
 
+  // 売り切れの種類を選んだときの案内。ほかに在庫があるかどうかで、終わりの文を変える
+  function soldOutNote(product) {
+    return "この色とサイズは売り切れです。次の窯出しの日は、ページのいちばん上でお知らせしています。" +
+      (totalStock(product) > 0 ? "ほかの色・サイズには在庫があります。" : "ほかの色・サイズも、いまは売り切れです。");
+  }
+
   // ---------- カート ----------
   // cart は [{ sku, productId, glazeId, sizeId, quantity }] の並び
 
@@ -139,15 +145,30 @@
     return next;
   }
 
-  // カートの中身を、表示できる行にする(商品がなくなった行、売り切れた行は外す)
-  function cartLines(shop, cart) {
-    var lines = [];
+  // カートを、正しい行だけに整える。商品がなくなった行と売り切れた行は外し、
+  // 商品の番号(sku)を付け直し、同じ種類の行は1つにまとめ、在庫と上限を超えた数は減らす
+  function tidyCart(shop, cart) {
+    var next = [];
     cart.forEach(function (line) {
       var product = findProduct(shop, line.productId);
       var v = product && variant(shop, product, line.glazeId, line.sizeId);
-      if (!v || v.stock <= 0) return;
-      var quantity = Math.min(line.quantity, v.stock, shop.maxPerItem);
+      if (!v) return;
+      var quantity = Math.min(line.quantity, roomFor(shop, v, next));
       if (quantity <= 0) return;
+      var same = next.filter(function (x) { return x.sku === v.sku; })[0];
+      if (same) same.quantity += quantity;
+      else next.push({ sku: v.sku, productId: v.productId, glazeId: v.glazeId, sizeId: v.sizeId, quantity: quantity });
+    });
+    return next;
+  }
+
+  // カートの中身を、表示できる行にする
+  function cartLines(shop, cart) {
+    var lines = [];
+    tidyCart(shop, cart).forEach(function (line) {
+      var product = findProduct(shop, line.productId);
+      var v = variant(shop, product, line.glazeId, line.sizeId);
+      var quantity = line.quantity;
       lines.push({
         sku: v.sku, productId: v.productId, glazeId: v.glazeId, sizeId: v.sizeId, shape: product.shape, size: v.size,
         name: v.name, detail: v.glazeName + " / " + v.sizeLabel, price: v.price, quantity: quantity,
@@ -221,8 +242,8 @@
     yen: yen, findProduct: findProduct, findSize: findSize, key: key, stockOf: stockOf,
     variant: variant, firstVariant: firstVariant, normalizeChoice: normalizeChoice,
     stockState: stockState, glazeOptions: glazeOptions, sizeOptions: sizeOptions,
-    priceRange: priceRange, totalStock: totalStock,
-    quantityInCart: quantityInCart, roomFor: roomFor, addToCart: addToCart, setQuantity: setQuantity,
+    priceRange: priceRange, totalStock: totalStock, soldOutNote: soldOutNote,
+    quantityInCart: quantityInCart, roomFor: roomFor, addToCart: addToCart, setQuantity: setQuantity, tidyCart: tidyCart,
     cartLines: cartLines, cartTotals: cartTotals, shippingNote: shippingNote, parseCart: parseCart,
     sizeText: sizeText, specRows: specRows
   };
